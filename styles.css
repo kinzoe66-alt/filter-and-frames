@@ -1,0 +1,98 @@
+/* COPY BUTTON */
+/* styles.css */
+
+/* -------------------------------------------------------
+   Filters & Frames — Agent Builder
+   UI-only skeleton (Bootstrap + minimal custom polish)
+   No logic here beyond visual state styling.
+-------------------------------------------------------- */
+
+:root {
+  /* Neutral + professional blues */
+  --ff-bg: #f6f7f9;
+  --ff-paper: #fbfbfc;
+  --ff-ink: #1f2937;
+  --ff-muted: #6b7280;
+  --ff-border: rgba(31, 41, 55, 0.14);
+  --ff-shadow: 0 10px 30px rgba(16, 24, 40, 0.08);
+
+  /* Outline accents */
+  --ff-blue: #2563eb;
+  --ff-green: #16a34a;
+  --ff-orange: #f59e0b;
+}
+
+body {
+  background: var(--ff-bg);
+  color: var(--ff-ink);
+}
+
+/* Paper-like document panel */
+.paper-panel {
+  background: var(--ff-paper);
+  border: 1px solid var(--ff-border);
+  border-radius: 14px;
+  box-shadow: var(--ff-shadow);
+  padding: 1.25rem 1.25rem;
+  min-height: 70vh;
+}
+
+.paper-body {
+  color: var(--ff-ink);
+  line-height: 1.55;
+}
+
+/* Placeholder lines for document body */
+.paper-placeholder {
+  margin-top: 1.25rem;
+  border: 1px dashed rgba(31, 41, 55, 0.18);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.placeholder-lines .line {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(31, 41, 55, 0.08);
+  margin: 10px 0;
+}
+
+/* Accent outlines (subtle, professional) */
+.outline-blue {
+  border-left: 4px solid var(--ff-blue);
+}
+
+.outline-green {
+  border-left: 4px solid var(--ff-green);
+}
+
+.outline-orange {
+  border-left: 4px solid var(--ff-orange);
+}
+
+/* State badge polish */
+#stateBadge {
+  letter-spacing: 0.06em;
+}
+
+/* Root state styling (optional subtle cue) */
+#app[data-state="post-blink"] #stateBadge {
+  background-color: #0b5ed7 !important; /* Bootstrap primary-ish */
+}
+
+/* Keep cards calm */
+.card {
+  border-radius: 14px;
+  border: 1px solid var(--ff-border);
+}
+
+.card .card-body {
+  padding: 1rem 1.1rem;
+}
+
+/* Make right column feel balanced despite smaller width */
+@media (min-width: 992px) {
+  .paper-panel {
+    padding: 1.5rem 1.75rem;
+  }
+}

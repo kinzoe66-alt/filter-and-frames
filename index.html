@@ -1,0 +1,224 @@
+<!-- COPY BUTTON -->
+<!-- index.html -->
+<!doctype html>
+<html lang="en" data-state="pre-blink">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Filters & Frames — Agent Builder</title>
+
+  <!-- Bootstrap CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-light">
+  <!-- Root container (state toggled by script.js) -->
+  <div id="app" class="container-fluid py-4" data-state="pre-blink">
+    <!-- Top Bar -->
+    <header class="mb-4">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <h1 class="h4 mb-1">Filters &amp; Frames — Agent Builder</h1>
+          <div class="text-secondary small">Front-end workspace • Blink/Bloom/Evaluation layout skeleton</div>
+        </div>
+        <div class="badge text-bg-secondary rounded-pill px-3 py-2" id="stateBadge">
+          PRE-BLINK
+        </div>
+      </div>
+    </header>
+
+    <!-- Two-column workspace -->
+    <div class="row g-4">
+      <!-- LEFT COLUMN (Document Surface) -->
+      <div class="col-12 col-lg-8">
+        <section class="paper-panel">
+          <div class="d-flex align-items-start justify-content-between mb-2">
+            <div>
+              <h2 class="h5 mb-1">Doctrine Document</h2>
+              <div class="text-secondary small">Agent Identity &amp; Invariant Scope</div>
+            </div>
+            <span class="badge text-bg-light border text-secondary">Read-only</span>
+          </div>
+
+          <hr class="my-3" />
+
+          <div class="paper-body">
+            <p class="mb-3">
+              This document represents the invariant state space of the agent.
+              Identity is fixed here. Behavior is shaped elsewhere.
+            </p>
+
+            <p class="mb-3">
+              Use the right-side panels to define identity inputs (Blink) and shaping controls (Bloom).
+              Evaluation appears after BLINK is triggered.
+            </p>
+
+            <div class="paper-placeholder">
+              <div class="text-secondary small mb-2">Placeholder body</div>
+              <div class="placeholder-lines" aria-hidden="true">
+                <div class="line w-75"></div>
+                <div class="line w-100"></div>
+                <div class="line w-90"></div>
+                <div class="line w-60"></div>
+                <div class="line w-95"></div>
+                <div class="line w-85"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN (Controls / Feedback) -->
+      <div class="col-12 col-lg-4">
+        <!-- PRE-BLINK PANELS -->
+        <div id="preBlinkPanels" class="vstack gap-3">
+          <!-- Panel 1: Agent Domain (Neutral) -->
+          <section class="card shadow-sm">
+            <div class="card-body">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <h3 class="h6 mb-0">Agent Domain</h3>
+                <span class="badge text-bg-secondary">Blink</span>
+              </div>
+
+              <label for="domainSelect" class="form-label small text-secondary mb-1">
+                Defines agent identity (Blink)
+              </label>
+              <select id="domainSelect" class="form-select form-select-sm">
+                <option selected>Developer</option>
+                <option>Customer Service</option>
+                <option>Teaching</option>
+                <option>Market Research</option>
+                <option>Sales/Collections</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- Panel 2: Controls / Implications (Green outline) -->
+          <section class="card shadow-sm outline-green">
+            <div class="card-body">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <h3 class="h6 mb-0">Implicit Controls</h3>
+                <span class="badge text-bg-success-subtle text-success border border-success-subtle">Bloom</span>
+              </div>
+
+              <label for="implicitControls" class="form-label small text-secondary mb-1">
+                How the agent should traverse its environment
+              </label>
+              <textarea
+                id="implicitControls"
+                class="form-control form-control-sm"
+                rows="5"
+                placeholder="Placeholder: describe traversal posture, weighting, and emphasis (no execution)."
+              ></textarea>
+            </div>
+          </section>
+
+          <!-- Panel 3: Tools & Policies (Orange outline) -->
+          <section class="card shadow-sm outline-orange">
+            <div class="card-body">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <h3 class="h6 mb-0">Explicit Tools &amp; Constraints</h3>
+                <span class="badge text-bg-warning-subtle text-warning-emphasis border border-warning-subtle">Gates</span>
+              </div>
+
+              <label for="toolsPolicies" class="form-label small text-secondary mb-1">
+                Capabilities and governing constraints
+              </label>
+              <textarea
+                id="toolsPolicies"
+                class="form-control form-control-sm"
+                rows="5"
+                placeholder="Placeholder: list allowed tools + constraints (declarative only)."
+              ></textarea>
+            </div>
+          </section>
+
+          <!-- BLINK ACTION -->
+          <section class="card shadow-sm">
+            <div class="card-body">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <h3 class="h6 mb-0">Action</h3>
+                <span class="text-secondary small">Toggle UI state</span>
+              </div>
+
+              <button id="blinkBtn" type="button" class="btn btn-primary w-100">
+                BLINK
+              </button>
+
+              <div class="text-secondary small mt-2">
+                Clicking BLINK toggles <code>data-state</code> from <code>pre-blink</code> → <code>post-blink</code>.
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- POST-BLINK PANELS (hidden until state toggles) -->
+        <div id="postBlinkPanels" class="vstack gap-3 d-none">
+          <!-- Panel A: Weighted Signals (Blue outline) -->
+          <section class="card shadow-sm outline-blue">
+            <div class="card-body">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <h3 class="h6 mb-0">Weighted Signals</h3>
+                <span class="badge text-bg-primary-subtle text-primary border border-primary-subtle">Post-Blink</span>
+              </div>
+              <ul class="mb-0 text-secondary small">
+                <li>Primary weights identified</li>
+                <li>Traversal emphasis detected</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Panel B: Friction Points (Blue outline) -->
+          <section class="card shadow-sm outline-blue">
+            <div class="card-body">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <h3 class="h6 mb-0">Friction Points</h3>
+                <span class="badge text-bg-primary-subtle text-primary border border-primary-subtle">Post-Blink</span>
+              </div>
+              <ul class="mb-0 text-secondary small">
+                <li>Potential misalignment detected</li>
+                <li>Reinforcement suggested</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Panel C: Summary (Blue outline) -->
+          <section class="card shadow-sm outline-blue">
+            <div class="card-body">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <h3 class="h6 mb-0">Summary</h3>
+                <span class="badge text-bg-primary-subtle text-primary border border-primary-subtle">Post-Blink</span>
+              </div>
+              <p class="mb-0 text-secondary small">
+                This section summarizes what was observed and what can be reweighted.
+              </p>
+            </div>
+          </section>
+
+          <!-- Optional action to return (still UI-only) -->
+          <section class="card shadow-sm">
+            <div class="card-body">
+              <button id="backBtn" type="button" class="btn btn-outline-secondary w-100">
+                Back to Pre-Blink
+              </button>
+              <div class="text-secondary small mt-2">
+                UI-only toggle back to <code>pre-blink</code>.
+              </div>
+            </div>
+          </section>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- App Script -->
+  <script src="script.js"></script>
+</body>
+</html>
