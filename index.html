@@ -1,5 +1,5 @@
 <!-- COPY BUTTON -->
-<!-- index.html -->
+<!-- index.html (MINIMAL CHANGES: add doctrine output container, add IDs, load script as module) -->
 <!doctype html>
 <html lang="en" data-state="pre-blink">
 <head>
@@ -59,17 +59,10 @@
               Evaluation appears after BLINK is triggered.
             </p>
 
-            <div class="paper-placeholder">
-              <div class="text-secondary small mb-2">Placeholder body</div>
-              <div class="placeholder-lines" aria-hidden="true">
-                <div class="line w-75"></div>
-                <div class="line w-100"></div>
-                <div class="line w-90"></div>
-                <div class="line w-60"></div>
-                <div class="line w-95"></div>
-                <div class="line w-85"></div>
-              </div>
-            </div>
+            <!-- NEW: doctrine output container (render target) -->
+            <pre id="doctrineOutput" class="mb-0" style="white-space: pre-wrap; margin-top: 1rem;">
+(Press BLINK to generate a deterministic Developer Doctrine document here.)
+            </pre>
           </div>
         </section>
       </div>
@@ -167,7 +160,8 @@
                 <h3 class="h6 mb-0">Weighted Signals</h3>
                 <span class="badge text-bg-primary-subtle text-primary border border-primary-subtle">Post-Blink</span>
               </div>
-              <ul class="mb-0 text-secondary small">
+              <!-- NEW: id for population -->
+              <ul id="weightedSignalsList" class="mb-0 text-secondary small">
                 <li>Primary weights identified</li>
                 <li>Traversal emphasis detected</li>
               </ul>
@@ -181,7 +175,8 @@
                 <h3 class="h6 mb-0">Friction Points</h3>
                 <span class="badge text-bg-primary-subtle text-primary border border-primary-subtle">Post-Blink</span>
               </div>
-              <ul class="mb-0 text-secondary small">
+              <!-- NEW: id for population -->
+              <ul id="frictionList" class="mb-0 text-secondary small">
                 <li>Potential misalignment detected</li>
                 <li>Reinforcement suggested</li>
               </ul>
@@ -195,7 +190,8 @@
                 <h3 class="h6 mb-0">Summary</h3>
                 <span class="badge text-bg-primary-subtle text-primary border border-primary-subtle">Post-Blink</span>
               </div>
-              <p class="mb-0 text-secondary small">
+              <!-- NEW: id for population -->
+              <p id="summaryText" class="mb-0 text-secondary small">
                 This section summarizes what was observed and what can be reweighted.
               </p>
             </div>
@@ -218,7 +214,7 @@
     </div>
   </div>
 
-  <!-- App Script -->
-  <script src="script.js"></script>
+  <!-- App Script (UPDATED: module to import doctrine.js) -->
+  <script type="module" src="script.js"></script>
 </body>
 </html>
