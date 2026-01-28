@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PSARM Expression</title>
+</head>
+<body>
+  <div id="expression"></div>
+  <script type="module">
+    import { render } from "./psarm/render/render-engine.js";
+    // placeholder PSOM
+    render({
+      evaluation: [
+        { area: "Clarity", emphasis: "HIGH" },
+        { area: "Structure", emphasis: "MEDIUM" }
+      ]
+    }, "expression");
+  </script>
+</body>
+</html>

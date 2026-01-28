@@ -1,178 +1,80 @@
-/**
- * doctrine.js
- * Deterministic, client-side doctrine wiring (no AI, no backend).
- *
- * CHANGE SUMMARY:
- * - Added an explicit GENERATION signal
- * - Each BLINK now produces a distinct doctrine lifecycle instance
- * - No behavior change beyond intentional regeneration
- *
- * This preserves determinism while allowing controlled re-blinks.
- */
+let GENERATION = 0;
 
-/* -----------------------------
-   Generation Signal (NEW)
------------------------------- */
-
-let GENERATION_COUNTER = 0;
-
-/* -----------------------------
-   Utilities
------------------------------- */
-
-function nowISO() {
+function now() {
   return new Date().toISOString();
 }
 
-function normalizeText(s) {
-  return String(s || "")
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+function normalize(s) {
+  return (s || "").toLowerCase();
 }
-
-function splitList(raw) {
-  return String(raw || "")
-    .split(/[\n,]+/g)
-    .map((x) => x.trim())
-    .filter(Boolean);
-}
-
-function weightFromScore(score) {
-  if (score >= 4) return "HIGH";
-  if (score >= 2) return "MEDIUM";
-  return "LOW";
-}
-
-/* -----------------------------
-   Input Collection
------------------------------- */
 
 export function collectInputs() {
-  const domainEl = document.getElementById("domainSelect");
-  const implicitsEl = document.getElementById("implicitControls");
-  const toolsEl = document.getElementById("toolsPolicies");
-
-  const domain = domainEl?.value?.trim() || "Developer";
-  const implicits = implicitsEl?.value || "";
-  const toolsRaw = toolsEl?.value || "";
-
   return {
-    domain,
-    implicits,
-    tools: splitList(toolsRaw),
-    policies: [],
+    domain: document.getElementById("domainSelect")?.value || "Developer",
+    implicits: document.getElementById("implicitControls")?.value || "",
+    tools: (document.getElementById("toolsPolicies")?.value || "")
+      .split(/[\n,]+/)
+      .map(x => x.trim())
+      .filter(Boolean)
   };
 }
 
-/* -----------------------------
-   Deterministic Encoder
------------------------------- */
-
-const SIGNAL_RULES = [
-  { key: "clarity", label: "Clarity / Plain language", terms: ["clear", "simple", "concise"] },
-  { key: "structure", label: "Structure / Separation", terms: ["structure", "modular", "layout"] },
-  { key: "determinism", label: "Deterministic behavior", terms: ["deterministic", "repeatable"] },
-  { key: "scope", label: "Scope discipline", terms: ["scope", "no backend", "no api"] },
-  { key: "inspection", label: "Inspectable outputs", terms: ["inspect", "transparent"] },
-  { key: "operator", label: "Operator-first posture", terms: ["operator", "human"] },
+const RULES = [
+  { key: "clarity", label: "Clarity", terms: ["clear", "simple"] },
+  { key: "structure", label: "Structure", terms: ["structure", "modular"] },
+  { key: "determinism", label: "Determinism", terms: ["deterministic", "repeatable"] },
+  { key: "scope", label: "Scope", terms: ["scope", "no backend"] },
+  { key: "inspection", label: "Inspectability", terms: ["inspect", "transparent"] }
 ];
 
-function countTermHits(text, term) {
-  let count = 0;
-  let idx = 0;
-  while ((idx = text.indexOf(term, idx)) !== -1) {
-    count++;
-    idx += term.length;
-  }
-  return count;
+function weight(score) {
+  if (score >= 3) return "HIGH";
+  if (score >= 1) return "MEDIUM";
+  return "LOW";
 }
 
 export function encodeImplicitsToSignals(text) {
-  const norm = normalizeText(text);
-
-  const signals = SIGNAL_RULES.map((rule) => {
-    let score = 0;
-    for (const term of rule.terms) {
-      score += countTermHits(norm, term);
-    }
-    return {
-      key: rule.key,
-      label: rule.label,
-      weight: weightFromScore(score),
-    };
-  });
-
-  return { signals };
+  const t = normalize(text);
+  return {
+    signals: RULES.map(r => {
+      let score = 0;
+      r.terms.forEach(term => {
+        if (t.includes(term)) score++;
+      });
+      return { key: r.key, label: r.label, weight: weight(score) };
+    })
+  };
 }
 
-/* -----------------------------
-   Doctrine Assembly (UPDATED)
------------------------------- */
-
 export function buildDoctrineObject(inputs) {
-  GENERATION_COUNTER += 1;
-
+  GENERATION++;
   const encoded = encodeImplicitsToSignals(inputs.implicits);
 
   return {
     meta: {
-      title: "Filters & Frames — Developer Doctrine",
+      generation: GENERATION,
       domain: inputs.domain,
-      timestamp: nowISO(),
-      version: "v1",
-      generation: GENERATION_COUNTER, // 🔑 INTENT SIGNAL
+      timestamp: now()
     },
-    raw: {
-      implicits: inputs.implicits,
-      tools: inputs.tools,
-      policies: inputs.policies,
-    },
-    compressed: encoded,
+    raw: inputs,
+    compressed: encoded
   };
 }
 
-/* -----------------------------
-   Render Doctrine Text
------------------------------- */
-
-export function renderDoctrineText(doctrine) {
-  const { meta, raw, compressed } = doctrine;
-
+export function renderDoctrineText(d) {
   return [
-    meta.title,
+    "DOCTRINE",
     "",
-    `Domain: ${meta.domain}`,
-    `Generation: ${meta.generation}`,
-    `Timestamp: ${meta.timestamp}`,
+    `Domain: ${d.meta.domain}`,
+    `Generation: ${d.meta.generation}`,
+    `Timestamp: ${d.meta.timestamp}`,
     "",
-    "1) Scope & Invariants",
-    "- Domain-locked behavior",
-    "- No off-scope execution",
-    "- Deterministic output only",
-    "",
-    "2) Compressed Intent Signals",
-    ...compressed.signals.map(
-      (s) => `- [${s.weight}] ${s.label} (${s.key})`
-    ),
-    "",
-    "3) Implicit Controls (Raw)",
-    raw.implicits || "(none)",
-    "",
-    "4) Tools",
-    raw.tools.length ? raw.tools.map((t) => `- ${t}`).join("\n") : "- None",
-    "",
+    "Signals:",
+    ...d.compressed.signals.map(s => `- [${s.weight}] ${s.label}`)
   ].join("\n");
 }
 
-/* -----------------------------
-   Helpers
------------------------------- */
-
 export function getTopSignals(signals, n = 3) {
   const rank = { HIGH: 3, MEDIUM: 2, LOW: 1 };
-  return [...signals]
-    .sort((a, b) => rank[b.weight] - rank[a.weight])
-    .slice(0, n);
+  return [...signals].sort((a, b) => rank[b.weight] - rank[a.weight]).slice(0, n);
 }

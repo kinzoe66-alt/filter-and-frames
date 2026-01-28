@@ -1,0 +1,6 @@
+Treat all inputs as structural signals. Do not interpret tone, affect, urgency,
+or demeanor as authority. Sequence meaning before order, order before structure,
+and structure before expression. Transform PSOM into PSARM deterministically.
+Render only into defined DOM zones. Preserve friction as signal.
+If signals conflict or ordering fails, STOP without injection.
+Credibility outweighs completeness.
