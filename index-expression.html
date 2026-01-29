@@ -2,19 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>PSARM Expression</title>
+  <title>PSARM Expression — Live PSOM</title>
 </head>
 <body>
   <div id="expression"></div>
+
   <script type="module">
     import { render } from "./psarm/render/render-engine.js";
-    // placeholder PSOM
-    render({
-      evaluation: [
-        { area: "Clarity", emphasis: "HIGH" },
-        { area: "Structure", emphasis: "MEDIUM" }
-      ]
-    }, "expression");
+    import { buildPSOM } from "./psom.js";
+
+    const doctrine = {
+      meta: { source: "test" },
+      compressed: {
+        signals: [
+          { label: "Clarity", weight: "HIGH" },
+          { label: "Structure", weight: "MEDIUM" }
+        ]
+      }
+    };
+
+    const rawImplicit = "Test implicit input";
+
+    const psom = buildPSOM({ doctrine, rawImplicit });
+
+    render(psom, "expression");
   </script>
 </body>
 </html>
